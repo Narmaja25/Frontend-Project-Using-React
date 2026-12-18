@@ -1,0 +1,399 @@
+/* ==========================================================================
+   PanchayatPin — Vibrant Civic-Tech Background & Rich Surface Theme
+   ========================================================================== */
+
+:root {
+  --pp-forest: #063729;
+  --pp-emerald: #0f7655;
+  --pp-mint: #10b981;
+  --pp-mint-soft: #ecfdf5;
+  --pp-amber: #f59e0b;
+  --pp-indigo: #2563eb;
+  --pp-text: #0f2920;
+  --pp-muted: #4b635a;
+  --pp-border: rgba(15, 118, 85, 0.22);
+}
+
+/* 1. Vibrant Multi-Tone Background + Subtle Map Coordinate Grid */
+body {
+  background-color: #d6ede2;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(16, 185, 129, 0.32) 0px, transparent 48%),
+    radial-gradient(at 90% 15%, rgba(245, 158, 11, 0.24) 0px, transparent 45%),
+    radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.22) 0px, transparent 50%),
+    radial-gradient(at 15% 90%, rgba(15, 118, 85, 0.26) 0px, transparent 50%),
+    linear-gradient(rgba(15, 118, 85, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 85, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+  color: var(--pp-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.container {
+  flex: 1;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Rich Sticky Glass Navbar */
+.navbar.bg-success {
+  background: linear-gradient(120deg, #04291e 0%, #094734 55%, #0f7655 100%) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--pp-amber);
+  box-shadow: 0 8px 24px rgba(4, 41, 30, 0.25) !important;
+  padding: 0.85rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-weight: 800 !important;
+  font-size: 1.35rem;
+  color: #ffffff !important;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.45rem 1.05rem !important;
+  transition: all 0.22s ease;
+}
+
+.navbar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+}
+
+.navbar .nav-link.active {
+  background-color: var(--pp-amber);
+  color: #04291e !important;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* 3. Bold Deep-Emerald Hero Banner (High-Contrast Showcase) */
+.p-4.p-md-5.bg-white.rounded-4 {
+  background: linear-gradient(135deg, #063729 0%, #0c5941 60%, #117858 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(245, 158, 11, 0.45) !important;
+  box-shadow: 0 22px 45px rgba(6, 55, 41, 0.24) !important;
+}
+
+.p-4.p-md-5.bg-white.rounded-4 h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.p-4.p-md-5.bg-white.rounded-4 .text-muted {
+  color: #d1fae5 !important;
+}
+
+.p-4.p-md-5.bg-white.rounded-4 .badge.bg-success-subtle {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.p-4.p-md-5.bg-white.rounded-4 .btn-outline-dark {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.p-4.p-md-5.bg-white.rounded-4 .btn-outline-dark:hover {
+  background-color: #ffffff !important;
+  color: #063729 !important;
+}
+
+/* Quick Pin Lookup Box inside Hero */
+.card.bg-light.rounded-4 {
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: var(--pp-text) !important;
+  border: 2px solid var(--pp-amber) !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card.bg-light.rounded-4 .text-muted {
+  color: var(--pp-muted) !important;
+}
+
+/* 4. Crisp White Cards Popping Against the Vibrant Background */
+.card.rounded-4 {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--pp-border) !important;
+  box-shadow: 0 12px 30px rgba(6, 55, 41, 0.1) !important;
+}
+
+.pin-card {
+  border-top: 5px solid var(--pp-emerald) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.pin-card:hover {
+  transform: translateY(-7px);
+  border-top-color: var(--pp-amber) !important;
+  box-shadow: 0 22px 42px rgba(6, 55, 41, 0.18) !important;
+}
+
+.pin-card .card-img-top {
+  transition: transform 0.35s ease;
+}
+
+.pin-card:hover .card-img-top {
+  transform: scale(1.04);
+}
+
+/* 5. 3-Step Feature Strip & Dashboard Stat Cards */
+.feature-step-card {
+  border-left: 5px solid var(--pp-amber) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(6, 55, 41, 0.14) !important;
+}
+
+.step-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.row.g-3.mb-4 .card.rounded-4 {
+  border-left: 5px solid var(--pp-mint) !important;
+}
+
+.row.g-3.mb-4 .col-md-4:nth-child(2) .card.rounded-4 {
+  border-left-color: var(--pp-amber) !important;
+}
+
+.row.g-3.mb-4 .col-md-4:nth-child(3) .card.rounded-4 {
+  border-left-color: var(--pp-indigo) !important;
+}
+
+/* 6. Vibrant Buttons */
+.btn {
+  font-weight: 700;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #0f7655 0%, #10b981 100%);
+  border: none;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #063729 0%, #0f7655 100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  border: none;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+}
+
+/* 7. Badges, Inputs & QR Gate Sticker */
+.badge.bg-success {
+  background: linear-gradient(135deg, #063729 0%, #0f7655 100%) !important;
+  padding: 0.48em 0.85em;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.form-control {
+  border-radius: 12px;
+  border: 1.5px solid #b8d8c8;
+  padding: 0.6rem 0.9rem;
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  border-color: var(--pp-mint);
+  box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.22);
+}
+
+#printable-sticker {
+  border: 2.5px dashed var(--pp-emerald) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
+}
+
+/* 8. Leaflet Map Frame */
+.leaflet-container {
+  height: 360px;
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid rgba(16, 185, 129, 0.35);
+  z-index: 1;
+}
+
+/* 9. High-Contrast Footer, Custom Logo & Motto Styling */
+.pp-footer {
+  background: linear-gradient(135deg, #04291e 0%, #094734 60%, #0f684e 100%) !important;
+  color: #ffffff !important;
+  border-top: 4px solid #f59e0b !important;
+  box-shadow: 0 -8px 25px rgba(4, 41, 30, 0.2);
+}
+
+.pp-footer-divider {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.pp-logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(245, 158, 11, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pp-motto-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fcd34d;
+  letter-spacing: 0.3px;
+}
+
+.pp-footer-heading {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.8px;
+  color: #fcd34d !important;
+  margin-bottom: 0.9rem;
+}
+
+.pp-footer-text {
+  color: #e2f1eb !important;
+  line-height: 1.6;
+}
+
+.footer-link {
+  color: #e2f1eb !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: #fbbf24 !important;
+  transform: translateX(4px);
+}
+
+.pp-helpline-pill {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: #063729 !important;
+  font-weight: 800;
+  padding: 1px 9px;
+  border-radius: 50px;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.pp-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pp-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #10b981;
+  color: #063729;
+  font-weight: 800;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pp-footer-bottom {
+  color: #cde5dc !important;
+}
+
+/* 10. Mobile & Tablet Responsive Adjustments */
+@media (max-width: 767.98px) {
+  .leaflet-container {
+    height: 250px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+}
+
+/* 11. Print-Only Mode for Doorstep QR Sticker */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #printable-sticker,
+  #printable-sticker * {
+    visibility: visible;
+  }
+  #printable-sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 2px solid #000 !important;
+    box-shadow: none !important;
+  }
+}

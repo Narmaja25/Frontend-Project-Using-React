@@ -40,19 +40,21 @@ function PinCard({ pin, onDelete }) {
               <span className="small fw-semibold text-secondary text-truncate">
                 👤 {pin.ownerName}
               </span>
-              <div className="d-flex gap-1">
-                <a href={`tel:${cleanPhone}`} className="btn btn-sm btn-success">
-                  📞 Call
-                </a>
-                <a
-                  href={waUrl.toString()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-sm btn-outline-success"
-                >
-                  💬 WhatsApp
-                </a>
-              </div>
+             {cleanPhone.length === 10 && (
+  <div className="d-flex gap-1">
+    <a href={`tel:${cleanPhone}`} className="btn btn-sm btn-success">
+      📞 Call
+    </a>
+    <a
+      href={waUrl.toString()}
+      target="_blank"
+      rel="noreferrer"
+      className="btn btn-sm btn-outline-success"
+    >
+      💬 WhatsApp
+    </a>
+  </div>
+)}
             </div>
             <div className="d-flex gap-1">
               <Link to={`/pin/${pin.pinId}`} className="btn btn-sm btn-outline-primary flex-fill">

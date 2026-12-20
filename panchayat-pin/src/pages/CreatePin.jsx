@@ -116,10 +116,16 @@ export default function CreatePin({ onAddPin }) {
   };
 
   const handleAutoCreateFromLink = async () => {
-    if (!ownerName.trim() || !/^[0-9]{10}$/.test(phone.trim())) {
-      alert('Please enter Contact Person Name and a valid 10-digit Mobile Number first.');
-      return;
-    }
+   if (!ownerName.trim()) {
+  alert('Please enter Contact Person Name first.');
+  return;
+}
+if (phone.trim() && !/^[0-9]{10}$/.test(phone.trim())) {
+  alert('Please enter a valid 10-digit Mobile Number or leave it blank.');
+  return;
+}
+
+    
     if (!locationInput.trim()) {
       alert('Please paste a Google Maps location link or enter a place/pincode.');
       return;
@@ -313,15 +319,14 @@ export default function CreatePin({ onAddPin }) {
                 />
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-semibold">Mobile Number (10 digits) *</label>
+                <label className="form-label fw-semibold">Mobile Number (Optinal) </label>
                 <input
                   type="tel"
                   className="form-control"
-                  placeholder="e.g. 9876543210"
+                  placeholder="e.g. 9876543210 (Optinal)"
                   pattern="[0-9]{10}"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  required
                 />
               </div>
             </div>

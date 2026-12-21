@@ -121,29 +121,8 @@ export default function PinDetail({ pins }) {
 
               {cleanPhone.length === 10 && (
                 <>
-                  <a href={`tel:${cleanPhone}`} className="btn btn-success flex-fill fw-semibold">
-                    📞 Call {pin.ownerName}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={openWhatsApp}
-                    className="btn btn-outline-success flex-fill fw-semibold"
-                  >
-                    💬 WhatsApp
-                  </button>
                 </>
               )}
-
-              <a href={sosSmsHref} className="btn btn-outline-danger fw-semibold">
-                🚨 SOS Alert
-              </a>
-              <button
-                type="button"
-                onClick={openGoogleMaps}
-                className="btn btn-primary flex-fill fw-semibold"
-              >
-                🗺️ Google Maps
-              </button>
               <a href={`tel:${cleanPhone}`} className="btn btn-success flex-fill fw-semibold">
                 📞 Call {pin.ownerName}
               </a>
